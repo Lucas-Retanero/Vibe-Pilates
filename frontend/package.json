@@ -1,0 +1,32 @@
+{
+  "name": "vibe-pilates-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/windsong": "^5.3.1",
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@fullcalendar/vue3": "^6.1.22",
+    "@stomp/stompjs": "^7.5.0",
+    "lucide-vue-next": "^1.0.0",
+    "sockjs-client": "^1.6.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "vue-sonner": "^2.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
+  }
+}

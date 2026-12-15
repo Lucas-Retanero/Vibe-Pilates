@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/main/resources/static/index.html"
+        ],
+        "createdAt": "2026-12-15T06:06:07.371Z",
+        "reason": "user confirmed: Linho #F8F3EC background comes from the Terracotta & Sand palette the user supplied as reference"
+      }
+    ]
+  }
+}
