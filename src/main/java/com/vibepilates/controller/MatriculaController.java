@@ -36,6 +36,8 @@ public class MatriculaController {
     private PoloRepository poloRepository;
     @Autowired
     private java.time.Clock relogio;
+    @Autowired
+    private com.vibepilates.service.FinanceiroService financeiro;
 
     private static void exigirDonoOuEquipe(Authentication auth, String idUsuario) {
         if (!auth.getName().equals(idUsuario) && !Perfis.tem(auth, Perfis.ADMIN, Perfis.RECEPCIONISTA)) {
@@ -93,6 +95,7 @@ public class MatriculaController {
         Matrícula nova = service.converterDtoParaEntidade(dto);
         service.aplicarVigencia(nova, relogio);
         service.salvar(nova);
+        financeiro.gerarMensalidades(nova);
         return ResponseEntity.ok("Matrícula criada com sucesso!");
     }
 

@@ -54,7 +54,8 @@ class ChatSegurancaTest {
         when(repo.findById("aluna")).thenReturn(Optional.of(usuario("aluna", "Aluno")));
         when(repo.findById("outra")).thenReturn(Optional.of(usuario("outra", "Aluno")));
         when(repo.findById("prof")).thenReturn(Optional.of(usuario("prof", "Instrutor")));
-        WebSocketChatController chat = new WebSocketChatController(envio, repo);
+        WebSocketChatController chat = new WebSocketChatController(envio, repo,
+                mock(com.vibepilates.chat.history.ChatMessageRepository.class), java.time.Clock.systemUTC());
 
         ChatSocketMessage m = new ChatSocketMessage();
         m.setSender("prof");

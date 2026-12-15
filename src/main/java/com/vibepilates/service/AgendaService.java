@@ -71,6 +71,12 @@ public class AgendaService {
         return lista.stream().map(a -> AulaResposta.de(a, minhas.get(a.getId()))).toList();
     }
 
+    /** Gera as aulas de hoje até daqui a N semanas, em todas as unidades. */
+    public void gerarProximasSemanas(int semanas) {
+        LocalDate hoje = LocalDate.now(relogio);
+        for (Polo polo : polos.findAll()) gerar(polo, hoje, hoje.plusWeeks(semanas).minusDays(1));
+    }
+
     private void gerar(Polo polo, LocalDate de, LocalDate ate) {
         if (polo.getAulasDisponiveis() == null) return;
         for (AulaDisponivel a : polo.getAulasDisponiveis()) {

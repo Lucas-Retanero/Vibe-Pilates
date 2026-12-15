@@ -16,6 +16,7 @@ public class ChatMessageDocument {
     private String idUsuarioDestinatario; 
     private String mensagem;
     private Date dataHora;
+    private boolean lida;
 
     public ChatMessageDocument() {
     }
@@ -59,4 +60,6 @@ public class ChatMessageDocument {
     public void setDataHora(Date dataHora) {
         this.dataHora = dataHora;
     }
+    public boolean isLida() { return lida; }
+    public void setLida(boolean lida) { this.lida = lida; }
 }

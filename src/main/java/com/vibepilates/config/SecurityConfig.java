@@ -71,6 +71,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/matricula/**").hasAnyRole(ADMIN, RECEPCIONISTA)
                 .requestMatchers(HttpMethod.GET, "/aulas/*/reservas").hasAnyRole(ADMIN, RECEPCIONISTA, INSTRUTOR)
                 .requestMatchers(HttpMethod.PUT, "/aulas/*/presencas").hasAnyRole(ADMIN, RECEPCIONISTA, INSTRUTOR)
+                .requestMatchers(HttpMethod.GET, "/pagamentos").hasAnyRole(ADMIN, RECEPCIONISTA)
+                .requestMatchers(HttpMethod.PUT, "/pagamentos/*/pagar").hasAnyRole(ADMIN, RECEPCIONISTA)
+                .requestMatchers("/painel/**").hasAnyRole(ADMIN, RECEPCIONISTA)
                 .requestMatchers("/mensagemchat/**").hasRole(ADMIN)
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e

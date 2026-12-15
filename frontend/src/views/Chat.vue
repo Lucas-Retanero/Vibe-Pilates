@@ -23,6 +23,8 @@ function rolar() { nextTick(() => { if (lista.value) lista.value.scrollTop = lis
 onMounted(async () => {
   const r = await api(`/usuario/${props.id}`)
   if (r.ok) nome.value = r.data.nome
+  const h = await api(`/conversas/${props.id}/mensagens`)
+  if (h.ok) { mensagens.value = h.data.map((m) => ({ de: m.idRemetente, texto: m.mensagem })); rolar() }
 
   // A identidade vem do cookie de login; o navegador não informa quem é.
   cliente = new Client({

@@ -30,7 +30,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
-@SpringBootTest
+@SpringBootTest(properties = {"spring.data.mongodb.uri=mongodb://localhost:27017/vibepilates_test", "spring.data.mongodb.database=vibepilates_test"})
 @AutoConfigureMockMvc
 class SegurancaTest {
 

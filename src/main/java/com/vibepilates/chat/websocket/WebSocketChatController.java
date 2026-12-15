@@ -9,16 +9,25 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
 import java.security.Principal;
+import java.time.Clock;
+import java.util.Date;
+import com.vibepilates.chat.history.ChatMessageDocument;
+import com.vibepilates.chat.history.ChatMessageRepository;
 
 @Controller
 public class WebSocketChatController {
 
     private final SimpMessagingTemplate messagingTemplate;
     private final UsuarioRepository usuarios;
+    private final ChatMessageRepository historico;
+    private final Clock relogio;
 
-    public WebSocketChatController(SimpMessagingTemplate messagingTemplate, UsuarioRepository usuarios) {
+    public WebSocketChatController(SimpMessagingTemplate messagingTemplate, UsuarioRepository usuarios,
+                                   ChatMessageRepository historico, Clock relogio) {
         this.messagingTemplate = messagingTemplate;
         this.usuarios = usuarios;
+        this.historico = historico;
+        this.relogio = relogio;
     }
 
     @MessageMapping("/chat.privateMessage")
@@ -35,6 +44,12 @@ public class WebSocketChatController {
         }
         message.setSender(remetente.getIdUsuario());
         message.setSenderName(remetente.getNome());
+        ChatMessageDocument salva = new ChatMessageDocument();
+        salva.setIdUsuarioRemetente(remetente.getIdUsuario());
+        salva.setIdUsuarioDestinatario(destinatario.getIdUsuario());
+        salva.setMensagem(message.getContent());
+        salva.setDataHora(Date.from(relogio.instant()));
+        historico.save(salva);
         messagingTemplate.convertAndSendToUser(destinatario.getIdUsuario(), "/queue/messages", message);
     }
 }

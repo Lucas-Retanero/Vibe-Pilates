@@ -7,6 +7,11 @@ const rotas = [
   { path: '/agendar', component: () => import('./views/Agendar.vue') },
   { path: '/agenda/:idPolo', component: () => import('./views/Agenda.vue'), props: true },
   { path: '/chamada', component: () => import('./views/Chamada.vue'), meta: { equipe: true } },
+  { path: '/conversas', component: () => import('./views/Conversas.vue') },
+  { path: '/pagamentos', component: () => import('./views/Pagamentos.vue') },
+  { path: '/financeiro', component: () => import('./views/Financeiro.vue'), meta: { gestao: true } },
+  { path: '/painel', component: () => import('./views/Painel.vue'), meta: { gestao: true } },
+  { path: '/ficha/:id', component: () => import('./views/Ficha.vue'), props: true },
   { path: '/matricula/:id', component: () => import('./views/Matricula.vue'), props: true },
   { path: '/calendario/:usuarioId', component: () => import('./views/Calendario.vue'), props: true },
   { path: '/conta', component: () => import('./views/Conta.vue') },
@@ -25,5 +30,6 @@ router.beforeEach((to) => {
   if (!sessao.id && !to.meta.publica) return '/'
   if (sessao.id && to.path === '/') return '/home'
   if (to.meta.equipe && (!sessao.permissao || sessao.permissao === 'Aluno')) return '/home'
+  if (to.meta.gestao && sessao.permissao !== 'Administrador' && sessao.permissao !== 'Recepcionista') return '/home'
   if (to.meta.admin && sessao.permissao !== 'Administrador') return '/home'
 })

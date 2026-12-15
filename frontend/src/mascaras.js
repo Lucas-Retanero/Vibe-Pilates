@@ -46,3 +46,6 @@ export const segundaDe = (iso8601) => { const d = new Date(`${iso8601}T12:00:00`
 export const diaCurto = (iso8601) => new Date(`${iso8601}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit' }).replace('.', '')
 export const diaLongo = (iso8601) => new Date(`${iso8601}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 export const jaComecou = (data, hora) => new Date(`${data}T${hora}:00`) <= new Date()
+
+export const brl = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+export const dataCurta = (iso8601) => (iso8601 ? new Date(`${iso8601}T12:00:00`).toLocaleDateString('pt-BR') : '—')

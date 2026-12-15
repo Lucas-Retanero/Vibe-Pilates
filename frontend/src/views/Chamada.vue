@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { api } from '../api.js'
 import { iso, diaLongo, jaComecou } from '../mascaras.js'
 
+const router = useRouter()
 const polos = ref([])
 const idPolo = ref('')
 const data = ref(iso(new Date()))
@@ -81,7 +83,8 @@ const rotulo = { CONFIRMADA: 'Reservada', PRESENTE: 'Presente', FALTA: 'Faltou' 
         <ul v-else class="divide-y divide-linha">
           <li v-for="al in alunos" :key="al.id" class="flex flex-wrap items-center justify-between gap-2 py-3">
             <span><span class="font-semibold">{{ al.nomeAluno }}</span> <span class="selo ml-2" :class="al.situacao === 'PRESENTE' ? 'selo-ok' : al.situacao === 'FALTA' ? 'selo-erro' : 'selo-neutro'">{{ rotulo[al.situacao] }}</span></span>
-            <span class="flex gap-2">
+            <span class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sutil btn-pequeno" @click="router.push({ path: `/ficha/${al.idUsuario}`, query: { nome: al.nomeAluno } })">Ficha</button>
               <button type="button" class="btn btn-pequeno" :class="al.situacao === 'PRESENTE' ? 'btn-primario' : 'btn-contorno'" :disabled="!iniciou" @click="marcar(al, 'PRESENTE')">Presente</button>
               <button type="button" class="btn btn-pequeno" :class="al.situacao === 'FALTA' ? 'btn-perigo' : 'btn-contorno'" :disabled="!iniciou" @click="marcar(al, 'FALTA')">Faltou</button>
             </span>

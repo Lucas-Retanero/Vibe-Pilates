@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { CalendarPlus, CalendarDays, Building2, Users, ArrowRight } from 'lucide-vue-next'
+import { CalendarPlus, CalendarDays, Building2, Users, ArrowRight, Wallet, LayoutDashboard } from 'lucide-vue-next'
 import { api, sessao } from '../api.js'
 import { DIAS } from '../mascaras.js'
 
@@ -25,6 +25,11 @@ const atalhos = computed(() => {
     { to: '/agendar', nome: 'Agendar aula', texto: 'Escolha a unidade e faça sua matrícula.', icone: CalendarPlus },
     { to: `/calendario/${sessao.id}`, nome: 'Calendário', texto: 'Veja suas aulas da semana.', icone: CalendarDays },
   ]
+  if (sessao.permissao === 'Aluno') l.push({ to: '/pagamentos', nome: 'Pagamentos', texto: 'Veja suas mensalidades.', icone: Wallet })
+  if (sessao.permissao === 'Administrador' || sessao.permissao === 'Recepcionista') {
+    l.push({ to: '/painel', nome: 'Painel', texto: 'Aulas de hoje, ocupação e receita.', icone: LayoutDashboard })
+    l.push({ to: '/financeiro', nome: 'Financeiro', texto: 'Dê baixa e veja quem está em atraso.', icone: Wallet })
+  }
   if (sessao.permissao === 'Administrador') {
     l.push({ to: '/gerenciarPolos', nome: 'Unidades', texto: 'Cadastre aulas, horários e planos.', icone: Building2 })
     l.push({ to: '/usuarios', nome: 'Usuários', texto: 'Ajuste perfis e ative ou desative contas.', icone: Users })

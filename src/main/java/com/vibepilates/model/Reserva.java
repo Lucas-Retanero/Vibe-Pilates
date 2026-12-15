@@ -24,6 +24,7 @@ public class Reserva {
     private SituacaoReserva situacao;
     private Instant criadaEm;
     private Instant canceladaEm;
+    private Instant lembreteEm;
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -49,4 +50,6 @@ public class Reserva {
     public void setCriadaEm(Instant criadaEm) { this.criadaEm = criadaEm; }
     public Instant getCanceladaEm() { return canceladaEm; }
     public void setCanceladaEm(Instant canceladaEm) { this.canceladaEm = canceladaEm; }
+    public Instant getLembreteEm() { return lembreteEm; }
+    public void setLembreteEm(Instant lembreteEm) { this.lembreteEm = lembreteEm; }
 }

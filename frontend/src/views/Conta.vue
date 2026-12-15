@@ -50,6 +50,10 @@ async function sairDaConta() {
         <p>{{ u.endereco.bairro }} · {{ u.endereco.cidade }}/{{ u.endereco.estado }}</p>
         <p class="text-secundario">{{ u.endereco.cep }}</p>
       </div>
+      <div v-if="u.permissao === 'Aluno'" class="cartao flex flex-wrap items-center justify-between gap-3">
+        <div><h2 class="text-xl">Ficha de saúde</h2><p class="text-secundario">Conte ao instrutor o que ele precisa saber.</p></div>
+        <button type="button" class="btn btn-contorno" @click="router.push(`/ficha/${sessao.id}`)">Abrir ficha</button>
+      </div>
       <button type="button" class="btn btn-contorno self-start" @click="confirmando = true"><LogOut :size="18" aria-hidden="true" /> Sair da conta</button>
     </template>
     <Confirmar :aberta="confirmando" titulo="Sair da conta?" texto="Você precisará entrar de novo para ver suas aulas." confirmar="Sair" :perigo="false"
