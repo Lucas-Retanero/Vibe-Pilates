@@ -17,6 +17,19 @@ public class MatriculaService {
         this.matriculaRepository = matriculaRepository;
     }
 
+    /** A matrícula começa hoje e dura o que o plano dura (mensal = 4 semanas). */
+    public void aplicarVigencia(Matrícula matricula, java.time.Clock relogio) {
+        java.time.LocalDate hoje = java.time.LocalDate.now(relogio);
+        String recorrencia = matricula.getPlano() == null || matricula.getPlano().getRecorrencia() == null
+                ? "" : matricula.getPlano().getRecorrencia().toLowerCase();
+        int semanas = switch (recorrencia) {
+            case "bimestral" -> 8; case "trimestral" -> 12; case "semestral" -> 24; case "anual" -> 48; default -> 4;
+        };
+        matricula.setInicio(hoje.toString());
+        matricula.setFim(hoje.plusWeeks(semanas).toString());
+        matricula.setSituacao("ATIVA");
+    }
+
     public Matrícula salvar(Matrícula matricula) {
         return matriculaRepository.save(matricula);
     }

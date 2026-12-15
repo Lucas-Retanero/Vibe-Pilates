@@ -43,6 +43,7 @@ public class PoloController {
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Polo polo) {
+        polo.setIdPolo(null); // criar nunca sobrescreve um polo existente
         repository.save(polo);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(mensagem("✅ Polo criado com sucesso!"));

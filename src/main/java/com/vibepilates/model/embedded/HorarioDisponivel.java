@@ -9,6 +9,7 @@ public class HorarioDisponivel {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
     private LocalTime horaFim;
     private String professor;
+    private Integer capacidade;
 
     public HorarioDisponivel() {}
 
@@ -49,6 +50,14 @@ public class HorarioDisponivel {
 
     public void setProfessor(String professor) {
         this.professor = professor;
+    }
+
+    public Integer getCapacidade() {
+        return capacidade;
+    }
+
+    public void setCapacidade(Integer capacidade) {
+        this.capacidade = capacidade;
     }
 
     @Override

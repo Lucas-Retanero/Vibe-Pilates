@@ -1,56 +1,40 @@
 package com.vibepilates.chat.websocket;
 
-
-import com.vibepilates.chat.websocket.ChatSocketMessage;
-import com.vibepilates.chat.websocket.WebSocketUserService;
+import com.vibepilates.model.Usuario;
+import com.vibepilates.repository.UsuarioRepository;
+import com.vibepilates.security.Perfis;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+
+import java.security.Principal;
 
 @Controller
 public class WebSocketChatController {
 
     private final SimpMessagingTemplate messagingTemplate;
-    private final WebSocketUserService userService;
+    private final UsuarioRepository usuarios;
 
-    public WebSocketChatController(SimpMessagingTemplate messagingTemplate, WebSocketUserService userService) {
+    public WebSocketChatController(SimpMessagingTemplate messagingTemplate, UsuarioRepository usuarios) {
         this.messagingTemplate = messagingTemplate;
-        this.userService = userService;
+        this.usuarios = usuarios;
     }
-    @MessageMapping("/chat.addUser")
-    public void addUser(@Payload ChatSocketMessage chatMessage,
-                        SimpMessageHeaderAccessor headerAccessor) {
 
-        String username = chatMessage.getSender();
-        System.out.println("🟢 [addUser] Usuário conectado: " + username);
-
-        if (username != null && !username.isBlank()) {
-            userService.addUser(username);
-            headerAccessor.getSessionAttributes().put("username", username);
-
-            messagingTemplate.convertAndSend("/topic/users", userService.getAllUsers());
-
-            messagingTemplate.convertAndSendToUser(
-                username,
-                "/queue/users",
-                userService.getAllUsers()
-            );
-        }
-    }
     @MessageMapping("/chat.privateMessage")
-    public void sendPrivateMessage(@Payload ChatSocketMessage message) {
-        String sender = message.getSender();
-        String recipient = message.getRecipient();
-        String content = message.getContent();
-
-        String roomId = Stream.of(sender, recipient).sorted().collect(Collectors.joining("-"));
-
-        System.out.println("✉️ [Sala: " + roomId + "] " + sender + " ➜ " + recipient + ": " + content);
-
-        messagingTemplate.convertAndSend("/topic/room/" + roomId, message);
+    public void sendPrivateMessage(@Payload ChatSocketMessage message, Principal principal) {
+        Usuario remetente = usuarios.findById(principal.getName()).orElse(null);
+        Usuario destinatario = message.getRecipient() == null ? null
+                : usuarios.findById(message.getRecipient()).orElse(null);
+        if (remetente == null || destinatario == null) {
+            return;
+        }
+        // aluno conversa com a equipe, não com outros alunos
+        if (Perfis.ALUNO.equals(remetente.getPermissao()) && Perfis.ALUNO.equals(destinatario.getPermissao())) {
+            return;
+        }
+        message.setSender(remetente.getIdUsuario());
+        message.setSenderName(remetente.getNome());
+        messagingTemplate.convertAndSendToUser(destinatario.getIdUsuario(), "/queue/messages", message);
     }
 }

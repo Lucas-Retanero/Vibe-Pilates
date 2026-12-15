@@ -37,31 +37,4 @@ public class ChatMessageRestController {
                     .body("❌ Mensagem com ID " + id + " não encontrada.");
         }
     }
-
-    @PostMapping
-    public ResponseEntity<String> create(@RequestBody ChatMessageDocument mensagemChat) {
-        repository.save(mensagemChat);
-        return ResponseEntity.status(HttpStatus.CREATED).body("✅ Mensagem enviada com sucesso!");
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<String> update(@PathVariable String id, @RequestBody ChatMessageDocument mensagemChat) {
-        if (!repository.existsById(id)) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("❌ Mensagem com ID " + id + " não encontrada.");
-        }
-        mensagemChat.setIdMensagemChat(id);
-        repository.save(mensagemChat);
-        return ResponseEntity.ok("✅ Mensagem atualizada com sucesso!");
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable String id) {
-        if (!repository.existsById(id)) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("❌ Mensagem com ID " + id + " não encontrada.");
-        }
-        repository.deleteById(id);
-        return ResponseEntity.ok("✅ Mensagem deletada com sucesso!");
-    }
 }

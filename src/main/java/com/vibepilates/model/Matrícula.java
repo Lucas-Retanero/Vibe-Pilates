@@ -18,10 +18,20 @@ public class Matrícula {
     private String idPolo;
     private String frequencia;
     private PlanoPreco planoepreco;
+    private String inicio;
+    private String fim;
+    private String situacao;
 
     private List<AulaSelecionada> aulasSelecionadas;
 
     public Matrícula() {}
+
+    public String getInicio() { return inicio; }
+    public void setInicio(String inicio) { this.inicio = inicio; }
+    public String getFim() { return fim; }
+    public void setFim(String fim) { this.fim = fim; }
+    public String getSituacao() { return situacao; }
+    public void setSituacao(String situacao) { this.situacao = situacao; }
 
     public String getIdMatricula() {
         return idMatricula;

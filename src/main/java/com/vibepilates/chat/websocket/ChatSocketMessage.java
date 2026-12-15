@@ -1,7 +1,8 @@
 package com.vibepilates.chat.websocket;
 
 public class ChatSocketMessage {
-	private String sender;
+    private String sender;
+    private String senderName;
     private String recipient;
     private String content;
     private MessageType type;
@@ -25,7 +26,7 @@ public class ChatSocketMessage {
     public void setContent(String content) {
         this.content = content;
     }
-    
+
     public String getRecipient() {
         return recipient;
     }
@@ -40,5 +41,13 @@ public class ChatSocketMessage {
 
     public void setSender(String sender) {
         this.sender = sender;
+    }
+
+    public String getSenderName() {
+        return senderName;
+    }
+
+    public void setSenderName(String senderName) {
+        this.senderName = senderName;
     }
 }
